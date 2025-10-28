@@ -2,6 +2,8 @@
 
 A modern, browser-based Handlebars template editor with live preview, syntax highlighting, and custom CSS support. Built with Next.js and Monaco Editor for a VS Code-like editing experience.
 
+Example deployment (using Docker container): https://handlebars.jamieroos.dev/
+
 ## ✨ Features
 
 - **🎯 Live Preview**: Real-time Handlebars template rendering with 1-second debounce
