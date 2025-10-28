@@ -141,10 +141,10 @@ export default function HandlebarsEditor() {
       const parsedData = JSON.parse(debouncedData);
       const compiledTemplate = Handlebars.compile(debouncedTemplate);
       const result = compiledTemplate(parsedData);
-      
+
       // Create styled HTML with injected CSS
       const styledResult = `<style>${debouncedCss}</style>${result}`;
-      
+
       return { styledHtml: styledResult, error: '' };
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
@@ -156,10 +156,10 @@ export default function HandlebarsEditor() {
     <div className="flex h-screen bg-gray-100">
       {/* Left Panel - Template Editor */}
       <div className="w-1/3 flex flex-col border-r border-gray-300">
-        <div className="bg-gray-800 text-white p-4">
-          <h2 className="text-lg font-semibold">Template</h2>
+        <div className="bg-gray-800 p-4">
+          <span className="text-md text-white font-semibold">Template</span>
         </div>
-        
+
         <div className="flex-1">
           <MonacoEditor
             height="100%"
@@ -175,8 +175,8 @@ export default function HandlebarsEditor() {
       <div className="w-1/3 flex flex-col border-r border-gray-300">
         {/* Data Editor */}
         <div className="flex-1 flex flex-col">
-          <div className="bg-gray-700 text-white px-4 py-2 text-sm font-medium">
-            Data (JSON)
+          <div className="bg-gray-800 text-white p-4">
+            <span className="text-md font-semibold">Data (JSON)</span>
           </div>
           <div className="flex-1">
             <MonacoEditor
@@ -191,8 +191,8 @@ export default function HandlebarsEditor() {
 
         {/* CSS Editor */}
         <div className="flex-1 flex flex-col border-t border-gray-300">
-          <div className="bg-gray-700 text-white px-4 py-2 text-sm font-medium">
-            Custom CSS
+          <div className="bg-gray-800 text-white p-4">
+            <span className="text-md font-semibold">Custom CSS</span>
           </div>
           <div className="flex-1">
             <MonacoEditor
@@ -208,9 +208,9 @@ export default function HandlebarsEditor() {
 
       {/* Right Panel - Preview */}
       <div className="w-1/3 flex flex-col">
-        <div className="bg-gray-800 text-white p-4 flex justify-between items-center">
-          <h2 className="text-lg font-semibold">Preview</h2>
-          <span className="text-xs text-white bg-gray-600 px-2 py-1 rounded">
+        <div className="bg-gray-800 p-4 flex justify-between items-center">
+          <span className="text-md text-white font-semibold">Preview</span>
+          <span className="text-xs bg-gray-600 text-white px-2 py-1 rounded">
             Updates after 1s of inactivity
           </span>
         </div>
@@ -229,14 +229,14 @@ export default function HandlebarsEditor() {
         </div>
 
         {/* Raw HTML View */}
-        <div className="border-t border-gray-300 bg-gray-50">
-          <div className="bg-gray-700 text-white px-4 py-2 text-sm font-medium">
-            Generated HTML + CSS
+        {/* <div className="border-t border-gray-300 bg-gray-50">
+          <div className="bg-gray-800 p-4">
+            <span className="text-sm font-semibold">Generated HTML + CSS</span>
           </div>
           <pre className="p-4 text-xs bg-gray-50 overflow-auto max-h-48 text-gray-700">
             {styledHtml}
           </pre>
-        </div>
+        </div> */}
       </div>
     </div>
   );
