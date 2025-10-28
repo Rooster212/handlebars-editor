@@ -25,11 +25,11 @@ export default function MonacoEditor({
 
   const handleEditorDidMount = (editor: editor.IStandaloneCodeEditor, monaco: typeof import('monaco-editor')) => {
     editorRef.current = editor;
-    
+
     // Register Handlebars language if not already registered
     if (language === 'handlebars' && !monaco.languages.getLanguages().find((lang) => lang.id === 'handlebars')) {
       monaco.languages.register({ id: 'handlebars' });
-      
+
       // Define Handlebars syntax highlighting
       monaco.languages.setMonarchTokensProvider('handlebars', {
         tokenizer: {
