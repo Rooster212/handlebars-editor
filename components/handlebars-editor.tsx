@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Handlebars from 'handlebars';
+import MonacoEditor from './monaco-editor';
 
 // Debounce hook
 function useDebounce<T>(value: T, delay: number): T {
@@ -135,7 +136,7 @@ export default function HandlebarsEditor() {
   const debouncedCss = useDebounce(css, 1000);
 
   // Compile template when debounced values change
-  const { compiledHtml, styledHtml, error } = useMemo(() => {
+  const { styledHtml, error } = useMemo(() => {
     try {
       const parsedData = JSON.parse(debouncedData);
       const compiledTemplate = Handlebars.compile(debouncedTemplate);
@@ -144,10 +145,10 @@ export default function HandlebarsEditor() {
       // Create styled HTML with injected CSS
       const styledResult = `<style>${debouncedCss}</style>${result}`;
       
-      return { compiledHtml: result, styledHtml: styledResult, error: '' };
+      return { styledHtml: styledResult, error: '' };
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'An unknown error occurred';
-      return { compiledHtml: '', styledHtml: '', error: `Error: ${errorMessage}` };
+      return { styledHtml: '', error: `Error: ${errorMessage}` };
     }
   }, [debouncedTemplate, debouncedData, debouncedCss]);
 
@@ -159,12 +160,15 @@ export default function HandlebarsEditor() {
           <h2 className="text-lg font-semibold">Template</h2>
         </div>
         
-        <textarea
-          value={template}
-          onChange={(e) => setTemplate(e.target.value)}
-          className="flex-1 p-4 font-mono text-sm text-gray-900 bg-white resize-none border-none outline-none"
-          placeholder="Enter your Handlebars template here..."
-        />
+        <div className="flex-1">
+          <MonacoEditor
+            height="100%"
+            language="handlebars"
+            value={template}
+            onChange={(value) => setTemplate(value || '')}
+            theme="vs"
+          />
+        </div>
       </div>
 
       {/* Middle Panel - Data & CSS */}
@@ -174,12 +178,15 @@ export default function HandlebarsEditor() {
           <div className="bg-gray-700 text-white px-4 py-2 text-sm font-medium">
             Data (JSON)
           </div>
-          <textarea
-            value={data}
-            onChange={(e) => setData(e.target.value)}
-            className="flex-1 p-4 font-mono text-sm text-gray-900 bg-white resize-none border-none outline-none"
-            placeholder="Enter your JSON data here..."
-          />
+          <div className="flex-1">
+            <MonacoEditor
+              height="100%"
+              language="json"
+              value={data}
+              onChange={(value) => setData(value || '')}
+              theme="vs"
+            />
+          </div>
         </div>
 
         {/* CSS Editor */}
@@ -187,12 +194,15 @@ export default function HandlebarsEditor() {
           <div className="bg-gray-700 text-white px-4 py-2 text-sm font-medium">
             Custom CSS
           </div>
-          <textarea
-            value={css}
-            onChange={(e) => setCss(e.target.value)}
-            className="flex-1 p-4 font-mono text-sm text-gray-900 bg-white resize-none border-none outline-none"
-            placeholder="Enter your custom CSS here..."
-          />
+          <div className="flex-1">
+            <MonacoEditor
+              height="100%"
+              language="css"
+              value={css}
+              onChange={(value) => setCss(value || '')}
+              theme="vs"
+            />
+          </div>
         </div>
       </div>
 
