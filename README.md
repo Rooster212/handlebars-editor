@@ -24,8 +24,8 @@ Example deployment (using Docker container): https://handlebars.jamieroos.dev/
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd handlebars-test-app
+git clone https://github.com/Rooster212/handlebars-editor
+cd handlebars-editor
 
 # Install dependencies
 npm install
@@ -42,8 +42,8 @@ Run with Docker:
 
 ```bash
 # Pull and run the latest image
-docker pull ghcr.io/<your-username>/handlebars-test-app:latest
-docker run -p 3000:3000 ghcr.io/<your-username>/handlebars-test-app:latest
+docker pull ghcr.io/rooster212/handlebars-test-app:latest
+docker run -p 3000:3000 ghcr.io/rooster212/handlebars-test-app:latest
 
 # Or build locally
 docker build -t handlebars-editor .
@@ -76,9 +76,8 @@ docker run -p 3000:3000 handlebars-editor
 ## 🚀 Deployment
 
 The app automatically builds and publishes Docker images to GitHub Container Registry on:
-- Push to `main` or `develop` branches
+- Push to `main` branch
 - Version tags (e.g., `v1.0.0`)
-- Pull requests (for testing)
 
 ## 🛠️ Development
 
